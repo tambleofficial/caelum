@@ -171,4 +171,14 @@
   /* 단계 안내(STAR 01·02·03) 사이 간격 줄이기 */
   [style*="gap: clamp(40px, 5vw, 64px)"], [style*="gap:clamp(40px,5vw,64px)"] { gap: 26px !important; }
 
+
+  /* 번호(I·II·III) 목록: 위아래 여백 줄여 한눈에 */
+  [style*="padding: 34px clamp(16px, 2vw, 32px) 10px 0px"], [style*="padding:34px clamp(16px,2vw,32px) 10px 0px"] { padding: 16px 0 8px !important; gap: 6px !important; }
+  [style*="minmax(min(100%, 260px), 1fr)"] > * + * { border-top: 1px solid rgba(255,255,255,.08); }
+  /* 카드 안쪽 여백·줄간격 */
+  article[style*="border-radius: 18px"], a[style*="padding: 28px"] { padding: 18px 16px !important; }
+  p[style*="line-height: 1.85"] { line-height: 1.65 !important; font-size: 15px !important; }
+  /* 작은 영문 라벨 묶음 간격 */
+  [style*="letter-spacing: 0.3em"] { letter-spacing: 0.16em !important; }
+
 }
