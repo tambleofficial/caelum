@@ -38,6 +38,8 @@
         a.style.setProperty('border-radius', '50%', 'important');
         a.style.setProperty('justify-content', 'center', 'important');
         a.style.setProperty('overflow', 'hidden', 'important');
+        a.style.setProperty('font-size', '0', 'important');
+        a.style.setProperty('gap', '0', 'important');
         var kids = a.children;
         for (var k = 0; k < kids.length; k++) {
           var c = kids[k];
@@ -45,6 +47,7 @@
           var cs = getComputedStyle(c);
           var isIcon = hasIcon || c.tagName === 'SVG' || c.tagName === 'IMG' || cs.backgroundImage !== 'none' || (c.getBoundingClientRect().width <= 34 && c.getBoundingClientRect().height <= 34 && !(c.textContent || '').trim());
           if (!isIcon && (c.textContent || '').trim()) c.style.setProperty('display', 'none', 'important');
+          if (isIcon) { c.style.setProperty('font-size', '0', 'important'); var ic = c.querySelector && c.querySelector('svg,img'); if (ic) { ic.style.setProperty('width', '20px', 'important'); ic.style.setProperty('height', '20px', 'important'); } }
         }
       }
     }
