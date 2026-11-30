@@ -99,7 +99,7 @@
       const root = toggle.parentElement;
       add(root, 'mobile-float');
       all(root,'a,button').filter(a=>a!==toggle).forEach(a=>{
-        if (!a.hasAttribute('aria-label') && a.textContent.trim()) a.setAttribute('aria-label',a.textContent.trim().replace(/\s+/g,' '));
+        if (!a.hasAttribute('aria-label') && a.textContent.trim()) a.setAttribute('aria-label', Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean).join(' ') || a.textContent.trim());
         for(const el of a.children){
           if(el.matches('svg,img') || q(el,'svg,img')) add(el,'float-icon');
           else if(el.textContent.trim() && (el.textContent.trim() !== 'TALK' && el.textContent.trim() !== '↑')) add(el,'float-label');

@@ -257,4 +257,7 @@
   [data-cae-layout~="reading-card"] > span:last-child > span:last-child{padding-top:8px!important}
   [data-cae-layout~="room-original"] > :last-child,[data-cae-layout~="room-row"]{row-gap:11px!important}
 
+  [data-cae-layout~="mobile-float"] a{font-size:0!important;line-height:0!important;overflow:hidden!important}
+  [data-cae-layout~="mobile-float"] a > span{letter-spacing:0!important;line-height:1!important}
+  [data-cae-layout~="mobile-float"] > div{gap:7px!important}
 }
