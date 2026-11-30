@@ -68,7 +68,9 @@
       for (var j = 0; j < kids.length; j++) {
         var kr = kids[j].getBoundingClientRect(), ks = getComputedStyle(kids[j]);
         if (kids[j].tagName !== tag) { ok = false; break; }
-        if (parseFloat(ks.borderRadius) < 10) { ok = false; break; }
+        var rounded = parseFloat(ks.borderRadius) >= 10;
+        if (!rounded) { var inner = kids[j].querySelector('a,article,[style*="border-radius"]'); if (inner && parseFloat(getComputedStyle(inner).borderRadius) >= 10) rounded = true; }
+        if (!rounded) { ok = false; break; }
         if (kr.height < 180) { ok = false; break; }
         tall += kr.height;
       }
