@@ -241,4 +241,20 @@
   [data-cae-layout~="mobile-float"] a,[data-cae-layout~="mobile-float"] > div > button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:50%!important;gap:0!important;padding:0!important;justify-content:center!important;box-sizing:border-box!important}
   [data-cae-layout~="float-label"]{display:none!important}
   [data-cae-layout~="float-icon"]{flex-shrink:0}
+  section[data-screen-label="01 Hero"]{min-height:clamp(580px,89svh,760px)!important}
+  [data-cae-layout~="hero-copy"]{padding-top:clamp(94px,15svh,126px)!important}
+  section[data-screen-label="01 Hero"] > div[style*="width: 0px"][style*="height: 0px"]{filter:saturate(.58);opacity:.8}
+  section[data-screen-label="11 Celestial Archive"] > [data-cae-layout~="deck-grid"]{width:calc(100% - 40px)!important;margin-inline:auto!important}
+  section[data-screen-label="14 Constellation Map"] > div > :last-child svg[viewBox="0 0 1000 1000"] line,
+  section[data-screen-label="14 Constellation Map"] > div > :last-child svg[viewBox="0 0 1000 1000"] polyline{opacity:.18}
+  section[data-screen-label="14 Constellation Map"] > div > :last-child{flex-basis:100%!important;max-width:100%!important}
+  [data-cae-layout~="home-case"] > :first-child{gap:10px!important}
+  [data-cae-layout~="home-case"] > :first-child > :last-child{gap:5px!important}
+  [data-cae-layout~="home-case"] > :first-child > :last-child > :last-child{gap:6px!important}
+  [data-cae-layout~="home-case"] > :first-child > :last-child > :last-child > *{min-width:0;min-height:0;padding:5px 7px!important}
+  [data-cae-layout~="review-card"] > :last-child{margin-top:0!important;padding-top:9px!important;gap:8px!important}
+  [data-cae-layout~="reader-badge"] svg{max-width:39px;max-height:39px}
+  [data-cae-layout~="reading-card"] > span:last-child > span:last-child{padding-top:8px!important}
+  [data-cae-layout~="room-original"] > :last-child,[data-cae-layout~="room-row"]{row-gap:11px!important}
+
 }

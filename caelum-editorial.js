@@ -43,6 +43,8 @@
         if (el.matches('canvas, img[style*="z-index: -1"], svg[viewBox="0 0 1280 720"], svg[viewBox="0 0 20 20"]') ||
           (el.tagName === 'DIV' && el.style.position === 'absolute' && q(el, 'svg[viewBox="0 0 1000 1000"]'))) add(el, 'hero-decor');
       }
+      const copy = q(hero,'h1')?.parentElement;
+      if(copy?.style.position === 'relative') add(copy,'hero-copy');
     }
     const reader = sec('02 The Reader');
     const badge = exact(reader, '온라인 상담')?.parentElement?.parentElement;
@@ -79,6 +81,10 @@
     grid(categories,300).forEach(el => {add(el,'full-grid');add(el.parentElement,'category-content');[...el.children].forEach(c=>add(c,'topic-card'));});
     const journey = sec("04 A Question's Journey");
     grid(journey,240).forEach(el => {add(el,'full-grid');[...el.children].forEach(c=>add(c,'journey-card'));});
+    for (const s of all(document,'section[data-screen-label]')) {
+      if (s.getAttribute('data-screen-label') === '03 Reservation Flow') continue;
+      all(s,'svg').filter(e=>e.style.position==='absolute' && e.style.pointerEvents==='none' && e.querySelector('polyline')).forEach(e=>add(e,'module-decor'));
+    }
     const deck = sec('11 Celestial Archive');
     all(deck,'button[style*="aspect-ratio"]').forEach(b => {add(b,'deck-card');add(b.parentElement,'deck-grid');});
     const prep = sec('04 Preparation');
