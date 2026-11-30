@@ -181,4 +181,7 @@
   /* 작은 영문 라벨 묶음 간격 */
   [style*="letter-spacing: 0.3em"] { letter-spacing: 0.16em !important; }
 
+  /* 단계 카드(STAR) 간격 */
+  [style*="minmax(min(100%, 280px), 1fr)"] { gap: 14px !important; }
+  [style*="gap: clamp(40px, 5vw, 64px)"] { gap: 24px !important; }
 }

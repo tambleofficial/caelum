@@ -146,12 +146,29 @@
     }
   }
 
+  /* 5) 장식용 큰 동그라미: 자리만 차지하지 않게 줄이기 */
+  function shrinkCircles() {
+    var all = [].slice.call(document.querySelectorAll('div,span'));
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (parseFloat(cs.borderRadius) < r.width / 2 - 2) continue;
+      if (r.width < 92 || r.width > 200) continue;
+      if (Math.abs(r.width - r.height) > 6) continue;
+      if ((el.textContent || '').trim().length > 3) continue;
+      if (done(el, 'circle')) continue;
+      el.style.setProperty('width', '62px', 'important');
+      el.style.setProperty('height', '62px', 'important');
+      el.style.setProperty('flex', '0 0 62px', 'important');
+    }
+  }
+
   function run() {
     if (!MOBILE()) return;
     try { floatBar(); } catch (e) {}
     try { swipeCards(); } catch (e) {}
     try { pillGrid(); } catch (e) {}
     try { stackRows(); } catch (e) {}
+    try { shrinkCircles(); } catch (e) {}
   }
 
   function boot() {
