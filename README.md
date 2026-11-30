@@ -10,10 +10,10 @@
 1. 이 폴더의 파일 전체를 GitHub 저장소 루트에 올립니다.
 2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → 저장소 선택
 3. Framework preset: None / Build command: 비움 / Build output directory: `/`
-4. 프로젝트 이름을 `caelum` 으로 지정하면 주소는 https://caelum.pages.dev 입니다.
+4. 프로젝트 이름을 `caelum` 으로 지정하면 주소는 https://caelumtarot.pages.dev 입니다.
 
 ## 커스텀 도메인을 연결할 경우
-모든 파일의 `https://caelum.pages.dev` 를 실제 주소(예: https://caelum.kr)로 일괄 바꾼 뒤 다시 올려주세요.
+모든 파일의 `https://caelumtarot.pages.dev` 를 실제 주소(예: https://caelum.kr)로 일괄 바꾼 뒤 다시 올려주세요.
 (index.html, 각 폴더 index.html, sitemap.xml, rss.xml, robots.txt)
 
 ## 배포 후
