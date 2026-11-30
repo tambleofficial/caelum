@@ -162,4 +162,13 @@
   p[style] { margin-top: 0 !important; }
   p[style] + p[style] { margin-top: 12px !important; }
 
+
+  /* 동그란 버튼 안 영문 보조 글자는 작게 (두 줄로 쪼개지지 않게) */
+  [style*="flex-wrap: wrap"][style*="gap: 10px"] > button { font-size: 13px !important; white-space: nowrap !important; overflow: hidden !important; }
+  [style*="flex-wrap: wrap"][style*="gap: 10px"] > button > span[style*="letter-spacing: 0.2em"] { font-size: 11px !important; letter-spacing: 0.08em !important; }
+  [style*="flex-wrap: wrap"][style*="gap: 10px"] > button > span[style*="width: 6px"] { display: none !important; }
+
+  /* 단계 안내(STAR 01·02·03) 사이 간격 줄이기 */
+  [style*="gap: clamp(40px, 5vw, 64px)"], [style*="gap:clamp(40px,5vw,64px)"] { gap: 26px !important; }
+
 }
