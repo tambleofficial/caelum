@@ -37,15 +37,6 @@
   }
   function layout() {
     if (!mq.matches) return;
-    const hero = sec('01 Hero');
-    if (hero) {
-      for (const el of hero.children) {
-        if (el.matches('canvas, img[style*="z-index: -1"], svg[viewBox="0 0 1280 720"], svg[viewBox="0 0 20 20"]') ||
-          (el.tagName === 'DIV' && el.style.position === 'absolute' && q(el, 'svg[viewBox="0 0 1000 1000"]'))) add(el, 'hero-decor');
-      }
-      const copy = q(hero,'h1')?.parentElement;
-      if(copy?.style.position === 'relative') add(copy,'hero-copy');
-    }
     const reader = sec('02 The Reader');
     const badge = exact(reader, '온라인 상담')?.parentElement?.parentElement;
     add(badge, 'reader-badge');
@@ -77,19 +68,28 @@
     grid(ask,300).forEach(el => {add(el,'full-grid');[...el.children].forEach(c=>add(c,'comparison-card'));});
     const categories = sec('03 Categories');
     const topics = all(categories,'div[id]').filter(e => e.style.scrollMarginTop);
-    topics.forEach(e=>{ add(e.parentElement,'full-grid');add(e,'topic'); });
+    const categoryNames = {love:'올해의 흐름과 시기',work:'직장·진로·학업·사업',life:'가족·삶·개인 고민'};
+    topics.forEach(e=>{
+      add(e.parentElement,'full-grid'); add(e.parentElement,'topic-grid'); add(e,'topic');
+      const intro=e.firstElementChild;
+      const h=q(intro,'h2');
+      if (!h || !categoryNames[e.id]) return;
+      add(intro,'topic-intro');
+      add(h.parentElement,'topic-heading');
+      if (!q(h,'[data-cae-topic-title]')) {
+        const ko=document.createElement('span');
+        ko.setAttribute('data-cae-topic-title',''); ko.textContent=categoryNames[e.id]; h.prepend(ko);
+      }
+    });
     grid(categories,300).forEach(el => {add(el,'full-grid');add(el.parentElement,'category-content');[...el.children].forEach(c=>add(c,'topic-card'));});
     const journey = sec("04 A Question's Journey");
     grid(journey,240).forEach(el => {add(el,'full-grid');[...el.children].forEach(c=>add(c,'journey-card'));});
-    for (const s of all(document,'section[data-screen-label]')) {
-      if (s.getAttribute('data-screen-label') === '03 Reservation Flow') continue;
-      all(s,'svg').filter(e=>e.style.position==='absolute' && e.style.pointerEvents==='none' && e.querySelector('polyline')).forEach(e=>add(e,'module-decor'));
+    const guide = sec('05 Before After');
+    for (const e of all(guide,'div[style]')) {
+      if (e.style.gridTemplateColumns === '120px 1fr' && e.children.length===2) add(e,'guide-phase');
     }
     const deck = sec('11 Celestial Archive');
     all(deck,'button[style*="aspect-ratio"]').forEach(b => {add(b,'deck-card');add(b.parentElement,'deck-grid');});
-    const prep = sec('04 Preparation');
-    // Dim the decorative illustration, keep the interactive checklist and its state.
-    all(prep,'svg[viewBox="0 0 500 500"]').forEach(e=>add(e,'quiet-diagram'));
     // The booking flow is deliberately left in its pre-carousel layout.
     store(sec('16 Visit'),false);
     store(sec('05 Format'),false);
