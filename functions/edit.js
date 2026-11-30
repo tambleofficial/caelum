@@ -49,6 +49,7 @@ export async function onRequestGet(ctx) {
   let html = await page.text();
   const meta = '<meta name="robots" content="noindex"><script>window.__CMS_EDIT={branch:' + JSON.stringify(branchOf(request, env)) + ',page:' + JSON.stringify(key) + '};</script>';
   html = inject(html, data, meta, false);
-  html = html.replace(/<\/body>/i, '<script src="/assets/sj-editor.js?v=1"></script></body>');
+  // 화면이 JS 로 그려지는 사이트라 body 끝에 넣으면 사라집니다. 화면이 다 그려진 뒤에 넣습니다.
+  html = html.replace(/<\/head>/i, '<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.src="/assets/sj-editor.js?v=2";document.body.appendChild(s);},1500);});</script></head>');
   return new Response(html, { headers });
 }
